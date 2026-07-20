@@ -1,8 +1,19 @@
+/* ==========================================================================
+   Base reset
+   Removes browser defaults for consistent spacing across elements.
+   ========================================================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
+
+
+/* ==========================================================================
+   Page layout
+   Centers the card row on a warm off-white canvas.
+   ========================================================================== */
 
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -14,6 +25,12 @@ body {
     padding: 20px;
 }
 
+
+/* ==========================================================================
+   Cards container
+   Horizontal row of pricing cards with 24px gap between them.
+   ========================================================================== */
+
 .cards-container {
     display: flex;
     flex-direction: row;
@@ -22,6 +39,13 @@ body {
     justify-content: center;
     align-items: flex-start;
 }
+
+
+/* ==========================================================================
+   Card
+   Fixed 320px column; content grows, button stays at the bottom.
+   Background: #f2f1ed · Corner radius: 4px · Min height: 380px
+   ========================================================================== */
 
 .card {
     display: flex;
@@ -34,11 +58,18 @@ body {
     flex-shrink: 0;
 }
 
+/* Groups title, price, and features in the upper card area */
 .card-top {
     display: flex;
     flex-direction: column;
 }
 
+
+/* ==========================================================================
+   Card typography
+   ========================================================================== */
+
+/* Plan name — 22px regular, dark text (#26251e) */
 .card-title {
     font-size: 22px;
     line-height: 28px;
@@ -47,6 +78,7 @@ body {
     margin-bottom: 8px;
 }
 
+/* Price row — amount and period sit on the same baseline */
 .card-price {
     font-size: 20px;
     color: rgba(38, 37, 30, 0.5);
@@ -54,32 +86,43 @@ body {
     align-items: baseline;
 }
 
+/* Price value — e.g. "Free" or "$20" */
 .card-price-amount {
     font-size: 22px;
     font-weight: 400;
     color: rgba(38, 37, 30, 0.5);
 }
 
+/* Billing period — smaller suffix, e.g. "/mo." */
 .card-price-period {
     font-size: 14px;
     color: rgba(38, 37, 30, 0.5);
 }
 
+
+/* ==========================================================================
+   Feature list
+   ========================================================================== */
+
+/* Spacing between price block and the CTA button */
 .card-content {
     margin-bottom: 32px;
 }
 
+/* "Includes:" / "Everything in Hobby, plus:" label */
 .includes-text {
     font-size: 16px;
     color: rgba(38, 37, 30, 0.5);
     margin: 16px 0px;
 }
 
+/* Unstyled list — checkmarks replace default bullets */
 .features-list {
     list-style: none;
     padding: 0;
 }
 
+/* Individual feature row — icon + text, 8px vertical spacing */
 .features-list li {
     display: flex;
     align-items: center;
@@ -88,6 +131,7 @@ body {
     color: #26251e;
 }
 
+/* ✓ icon before each feature */
 .checkmark {
     color: #26251e;
     font-size: 14px;
@@ -95,6 +139,13 @@ body {
     font-weight: 400;
 }
 
+
+/* ==========================================================================
+   Buttons
+   Pill shape (999px radius) · pinned to bottom via margin-top: auto
+   ========================================================================== */
+
+/* Default (secondary) — light gray fill, dark text */
 .download-button {
     margin-top: auto;
     width: fit-content;
@@ -117,6 +168,7 @@ body {
     background-color: #D8D6CE;
 }
 
+/* Primary variant — dark fill, white text (Pro plan) */
 .download-button.primary {
     background-color: #111;
     color: #fff;
@@ -129,6 +181,12 @@ body {
 .download-button.primary:active {
     background-color: #333;
 }
+
+
+/* ==========================================================================
+   Page label (dev badge)
+   Fixed pill at top center — not part of the pricing design.
+   ========================================================================== */
 
 .page-label {
     position: fixed;
